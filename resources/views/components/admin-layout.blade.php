@@ -43,9 +43,9 @@
     </style>
 </head>
 
-<body class="bg-admin-soft min-h-screen">
+<body class="bg-admin-soft h-screen overflow-hidden">
 
-    <div x-data="{ sidebarOpen: false, logoutModalOpen: false }" class="flex min-h-screen overflow-hidden">
+    <div x-data="{ sidebarOpen: false, logoutModalOpen: false }" class="flex h-screen w-full">
 
         <!-- MOBILE SIDEBAR OVERLAY -->
         <div x-show="sidebarOpen" 
