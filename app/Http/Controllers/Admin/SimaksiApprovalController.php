@@ -27,7 +27,8 @@ class SimaksiApprovalController extends Controller
 
         // Validasi input manual
         $request->validate([
-            'kode_surat' => 'required|string',
+            'kode_choice' => 'required|string',
+            'kode_surat_manual' => 'nullable|string|required_if:kode_choice,opsional',
             'keterangan_surat_pengantar' => 'required|string',
             'tarif_pnbp' => 'required|numeric',
             'catatan_admin' => 'nullable|string',
@@ -40,7 +41,7 @@ class SimaksiApprovalController extends Controller
         $approvalExist = SimaksiApproval::where('pengajuan_id', $pengajuan->id)->first();
 
         // Cek apakah kode_surat berubah. Jika berubah, regenerasi nomor_surat
-        $kodeSurat = strtoupper($request->kode_surat);
+        $kodeSurat = $request->kode_choice === 'opsional' ? strtoupper($request->kode_surat_manual) : strtoupper($request->kode_choice);
         $nomorSurat = $approvalExist ? $approvalExist->nomor_surat : $this->generateNomorSurat($kodeSurat);
 
         // Pastikan prefix SI dan Kode Kapital terupdate meskipun data sudah ada
@@ -144,7 +145,7 @@ class SimaksiApprovalController extends Controller
 
         $pdf = Pdf::loadView('admin.pengajuan.simaksi_pdf', $data);
 
-        $filename = 'SIMAKSI_' . str_replace('/', '_', $approval->nomor_surat) . '.pdf';
+        $filename = 'SIMAKSI_' . str_replace(['/', ' '], '_', $approval->nomor_surat) . '.pdf';
         $path = 'simaksi_pdfs/' . $filename;
 
         Storage::disk('public')->put($path, $pdf->output());

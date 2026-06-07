@@ -181,22 +181,19 @@
 
             <!-- SECTION: PDF SIMAKSI CONFIG -->
             @if($pengajuan->status === 'disetujui')
-                <div class="bg-green-950 rounded-3xl shadow-xl shadow-green-950/20 overflow-hidden relative border-4 border-green-900/50">
-                    <div class="absolute top-0 right-0 p-8 opacity-5">
-                        <svg class="h-32 w-32 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    </div>
+                <div class="bg-white rounded-3xl shadow-xl shadow-green-900/5 overflow-hidden relative border border-green-100">
                     
                     <div class="p-8 relative z-10">
                         <div class="mb-8">
-                            <h3 class="text-xl font-black text-white tracking-widest mb-2">Persiapan Cetak SIMAKSI</h3>
-                            <p class="text-green-400 text-[10px] font-bold uppercase tracking-[0.2em]">Otorisasi Dokumen Perizinan</p>
+                            <h3 class="text-xl font-black text-gray-900 tracking-widest mb-2">Persiapan Cetak SIMAKSI</h3>
+                            <p class="text-green-700 text-[10px] font-bold uppercase tracking-[0.2em]">Otorisasi Dokumen Perizinan</p>
                         </div>
 
                         @if($pengajuan->approval && $pengajuan->approval->file_pdf)
-                            <div class="mb-8 bg-green-500/10 border border-green-500/30 rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="mb-8 bg-green-50 border border-green-200 rounded-2xl p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                                 <div>
-                                    <h4 class="text-sm font-black text-green-400 mb-1">PDF SIMAKSI Sudah Dibuat</h4>
-                                    <p class="text-[10px] font-bold text-green-100/60 tracking-wider">Nomor: {{ $pengajuan->approval->nomor_surat ?? '-' }}</p>
+                                    <h4 class="text-sm font-black text-green-800 mb-1">PDF SIMAKSI Sudah Dibuat</h4>
+                                    <p class="text-[10px] font-bold text-gray-600 tracking-wider">Nomor: {{ $pengajuan->approval->nomor_surat ?? '-' }}</p>
                                 </div>
                                 <a href="{{ route('admin.pengajuan.preview-pdf', $pengajuan->id) }}"
                                     class="bg-green-600 hover:bg-green-500 text-white px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-[0.1em] shadow-xl shadow-green-900/20 transition-all flex items-center gap-2">
@@ -204,7 +201,7 @@
                                     Lihat / Preview PDF
                                 </a>
                             </div>
-                            <p class="text-[9px] text-green-100/40 mb-6 font-bold uppercase tracking-widest leading-relaxed">Anda dapat memperbarui data di bawah ini untuk men-generate ulang PDF (Nomor surat akan mengikuti urutan terbaru).</p>
+                            <p class="text-[9px] text-gray-500 mb-6 font-bold uppercase tracking-widest leading-relaxed">Anda dapat memperbarui data di bawah ini untuk men-generate ulang PDF (Nomor surat akan mengikuti urutan terbaru).</p>
                         @endif
 
                         <form action="{{ route('admin.pengajuan.generate-pdf', $pengajuan->id) }}" method="POST" class="space-y-12">
@@ -213,8 +210,8 @@
                             <!-- Kode Surat -->
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
                                 <div class="md:pt-2">
-                                    <label class="text-[10px] font-black text-green-500 uppercase tracking-[0.3em]">Klasifikasi Surat</label>
-                                    <p class="text-[8px] text-green-100/50 font-bold uppercase mt-1 leading-relaxed">Kode penomoran dokumen tengah.</p>
+                                    <label class="text-[10px] font-black text-green-700 uppercase tracking-[0.3em]">Klasifikasi Surat</label>
+                                    <p class="text-[8px] text-gray-500 font-bold uppercase mt-1 leading-relaxed">Kode penomoran dokumen tengah.</p>
                                 </div>
                                 <div class="md:col-span-2">
                                     @php
@@ -224,34 +221,34 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" x-data="{ selectedKode: '{{ $isPreset ? $currentKode : 'opsional' }}' }">
                                         <label class="relative group cursor-pointer">
                                             <input type="radio" name="kode_choice" value="LIT.0.0" @change="selectedKode = 'LIT.0.0'" {{ $currentKode == 'LIT.0.0' ? 'checked' : '' }} class="peer absolute opacity-0">
-                                            <div class="px-4 py-3 rounded-xl bg-green-900/50 border border-green-800 text-green-100 text-center transition-all peer-checked:bg-green-500 peer-checked:border-green-400 peer-checked:text-white peer-checked:shadow-xl peer-checked:shadow-green-500/20">
+                                            <div class="px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 text-center transition-all peer-checked:bg-green-600 peer-checked:border-green-500 peer-checked:text-white peer-checked:shadow-xl peer-checked:shadow-green-500/20">
                                                 <p class="text-xs font-black tracking-widest">LIT.0.0</p>
                                                 <p class="text-[7px] font-bold uppercase tracking-widest mt-0.5 opacity-60">Penelitian</p>
                                             </div>
                                         </label>
                                         <label class="relative group cursor-pointer">
                                             <input type="radio" name="kode_choice" value="HMS.2.0" @change="selectedKode = 'HMS.2.0'" {{ $currentKode == 'HMS.2.0' ? 'checked' : '' }} class="peer absolute opacity-0">
-                                            <div class="px-4 py-3 rounded-xl bg-green-900/50 border border-green-800 text-green-100 text-center transition-all peer-checked:bg-green-500 peer-checked:border-green-400 peer-checked:text-white peer-checked:shadow-xl peer-checked:shadow-green-500/20">
+                                            <div class="px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 text-center transition-all peer-checked:bg-green-600 peer-checked:border-green-500 peer-checked:text-white peer-checked:shadow-xl peer-checked:shadow-green-500/20">
                                                 <p class="text-xs font-black tracking-widest">HMS.2.0</p>
                                                 <p class="text-[7px] font-bold uppercase tracking-widest mt-0.5 opacity-60">Dokumentasi</p>
                                             </div>
                                         </label>
                                         <label class="relative group cursor-pointer">
                                             <input type="radio" name="kode_choice" value="opsional" @change="selectedKode = 'opsional'" {{ !$isPreset ? 'checked' : '' }} class="peer absolute opacity-0">
-                                            <div class="px-4 py-3 rounded-xl bg-green-900/50 border border-green-800 text-green-100 text-center transition-all peer-checked:bg-green-500 peer-checked:border-green-400 peer-checked:text-white">
+                                            <div class="px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 text-center transition-all peer-checked:bg-green-600 peer-checked:border-green-500 peer-checked:text-white">
                                                 <p class="text-xs font-black tracking-widest">CUSTOM</p>
                                                 <p class="text-[7px] font-bold uppercase tracking-widest mt-0.5 opacity-60">Manual</p>
                                             </div>
                                         </label>
                                         
                                         <div class="sm:col-span-3 mt-2" x-show="selectedKode === 'opsional'" x-transition>
-                                            <input type="text" name="kode_surat_manual" class="w-full bg-green-900/50 border border-green-800 rounded-xl px-5 py-3 text-white font-black text-xs focus:border-green-500 outline-none" placeholder="Masukkan kode manual... (Cth: HKM.1.2)">
+                                            <input type="text" name="kode_surat_manual" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-5 py-3 text-gray-900 font-black text-xs focus:border-green-500 outline-none" placeholder="Masukkan kode manual... (Cth: HKM.1.2)">
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="h-px bg-white/10"></div>
+                            <div class="h-px bg-gray-200"></div>
 
                             <!-- Penandatangan -->
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start" x-data="{ 
@@ -263,74 +260,82 @@
                                 }
                             }">
                                 <div class="md:pt-2">
-                                    <label class="text-[10px] font-black text-green-500 uppercase tracking-[0.3em]">Pejabat Pengesah</label>
-                                    <p class="text-[8px] text-green-100/50 font-bold uppercase mt-1 leading-relaxed">Pilih pejabat penandatangan PDF.</p>
+                                    <label class="text-[10px] font-black text-green-700 uppercase tracking-[0.3em]">Pejabat Pengesah</label>
+                                    <p class="text-[8px] text-gray-500 font-bold uppercase mt-1 leading-relaxed">Pilih pejabat penandatangan PDF.</p>
                                 </div>
                                 <div class="md:col-span-2 space-y-6">
                                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                         <label class="relative group cursor-pointer">
                                             <input type="radio" name="ttd_choice" value="ttd_a" x-model="selectedTtd" class="peer absolute opacity-0">
-                                            <div class="px-4 py-3 rounded-xl bg-green-900/50 border border-green-800 text-green-100 transition-all peer-checked:bg-green-500 peer-checked:border-green-400 peer-checked:text-white">
+                                            <div class="px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 transition-all peer-checked:bg-green-600 peer-checked:border-green-500 peer-checked:text-white">
                                                 <p class="text-[8px] font-black uppercase tracking-widest opacity-60">Kepala Balai</p>
                                                 <p class="text-[10px] font-black truncate mt-1">{{ explode(',', $ttd_a['nama'])[0] }}</p>
                                             </div>
                                         </label>
                                         <label class="relative group cursor-pointer">
                                             <input type="radio" name="ttd_choice" value="ttd_b" x-model="selectedTtd" class="peer absolute opacity-0">
-                                            <div class="px-4 py-3 rounded-xl bg-green-900/50 border border-green-800 text-green-100 transition-all peer-checked:bg-green-500 peer-checked:border-green-400 peer-checked:text-white">
+                                            <div class="px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 transition-all peer-checked:bg-green-600 peer-checked:border-green-500 peer-checked:text-white">
                                                 <p class="text-[8px] font-black uppercase tracking-widest opacity-60">Kasubag TU</p>
                                                 <p class="text-[10px] font-black truncate mt-1">{{ explode(',', $ttd_b['nama'])[0] }}</p>
                                             </div>
                                         </label>
                                         <label class="relative group cursor-pointer">
                                             <input type="radio" name="ttd_choice" value="manual" x-model="selectedTtd" class="peer absolute opacity-0">
-                                            <div class="px-4 py-3 rounded-xl bg-green-900/50 border border-green-800 text-green-100 transition-all peer-checked:bg-green-500 peer-checked:border-green-400 peer-checked:text-white">
+                                            <div class="px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-gray-600 transition-all peer-checked:bg-green-600 peer-checked:border-green-500 peer-checked:text-white">
                                                 <p class="text-[8px] font-black uppercase tracking-widest opacity-60">Lainnya</p>
                                                 <p class="text-[10px] font-black truncate mt-1">Manual</p>
                                             </div>
                                         </label>
                                     </div>
 
-                                    <div x-show="selectedTtd === 'manual'" x-transition class="grid grid-cols-1 gap-4 p-6 bg-black/20 rounded-2xl border border-white/5">
+                                    <div x-show="selectedTtd === 'manual'" x-transition class="grid grid-cols-1 gap-4 p-6 bg-gray-50 rounded-2xl border border-gray-200">
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                             <div class="space-y-1 md:col-span-2">
-                                                <label class="text-[8px] font-black text-green-600 uppercase tracking-widest">Nama Pejabat</label>
-                                                <input type="text" name="penandatangan_nama" x-model="data[selectedTtd].nama" class="w-full bg-transparent border-b border-green-900/50 py-1.5 text-white font-black text-xs focus:border-green-500 outline-none transition-colors" placeholder="Ketik nama lengkap pejabat...">
+                                                <label class="text-[8px] font-black text-green-700 uppercase tracking-widest">Nama Pejabat</label>
+                                                <input type="text" name="penandatangan_nama" x-model="data[selectedTtd].nama" class="w-full bg-transparent border-b border-gray-300 py-1.5 text-gray-900 font-black text-xs focus:border-green-500 outline-none transition-colors" placeholder="Ketik nama lengkap pejabat...">
                                             </div>
                                             <div class="space-y-1">
-                                                <label class="text-[8px] font-black text-green-600 uppercase tracking-widest">NIP / Identitas</label>
-                                                <input type="text" name="penandatangan_nip" x-model="data[selectedTtd].nip" class="w-full bg-transparent border-b border-green-900/50 py-1.5 text-white font-black text-xs focus:border-green-500 outline-none transition-colors" placeholder="Ketik NIP...">
+                                                <label class="text-[8px] font-black text-green-700 uppercase tracking-widest">NIP / Identitas</label>
+                                                <input type="text" name="penandatangan_nip" x-model="data[selectedTtd].nip" class="w-full bg-transparent border-b border-gray-300 py-1.5 text-gray-900 font-black text-xs focus:border-green-500 outline-none transition-colors" placeholder="Ketik NIP...">
                                             </div>
                                             <div class="space-y-1">
-                                                <label class="text-[8px] font-black text-green-600 uppercase tracking-widest">Jabatan Administratif</label>
-                                                <input type="text" name="penandatangan_jabatan" x-model="data[selectedTtd].jabatan" class="w-full bg-transparent border-b border-green-900/50 py-1.5 text-white font-black text-xs focus:border-green-500 outline-none transition-colors" placeholder="Ketik jabatan...">
+                                                <label class="text-[8px] font-black text-green-700 uppercase tracking-widest">Jabatan Administratif</label>
+                                                <input type="text" name="penandatangan_jabatan" x-model="data[selectedTtd].jabatan" class="w-full bg-transparent border-b border-gray-300 py-1.5 text-gray-900 font-black text-xs focus:border-green-500 outline-none transition-colors" placeholder="Ketik jabatan...">
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="h-px bg-white/10"></div>
+                            <div class="h-px bg-gray-200"></div>
 
                             <!-- Additional Fields -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div class="space-y-2">
-                                    <label class="text-[9px] font-black text-green-500 uppercase tracking-widest">Referensi Surat Pengantar</label>
-                                    <textarea name="keterangan_surat_pengantar" rows="2" required class="w-full bg-green-900/30 border border-green-800 rounded-2xl px-5 py-3 text-green-100 font-bold text-[11px] focus:border-green-500 outline-none transition-all placeholder:text-green-800/50" placeholder="Ketik rincian surat pengantar pemohon...">{{ old('keterangan_surat_pengantar', $pengajuan->approval->keterangan_surat_pengantar ?? '') }}</textarea>
+                                    <label class="text-[9px] font-black text-green-700 uppercase tracking-widest">Referensi Surat Pengantar</label>
+                                    <textarea name="keterangan_surat_pengantar" rows="2" required class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-5 py-3 text-gray-900 font-bold text-[11px] focus:border-green-500 outline-none transition-all placeholder:text-gray-400" placeholder="Ketik rincian surat pengantar pemohon...">{{ old('keterangan_surat_pengantar', $pengajuan->approval->keterangan_surat_pengantar ?? '') }}</textarea>
                                 </div>
                                 <div class="space-y-2">
-                                    <label class="text-[9px] font-black text-green-500 uppercase tracking-widest">Tarif PNBP Setoran (IDR)</label>
+                                    <label class="text-[9px] font-black text-green-700 uppercase tracking-widest">Tembusan</label>
+                                    <textarea name="tembusan" rows="2" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-5 py-3 text-gray-900 font-bold text-[11px] focus:border-green-500 outline-none transition-all placeholder:text-gray-400" placeholder="Ketik nama instansi / orang (opsional)...">{{ old('tembusan', $pengajuan->approval->tembusan ?? '') }}</textarea>
+                                </div>
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="text-[9px] font-black text-green-700 uppercase tracking-widest">Catatan Admin</label>
+                                    <textarea name="catatan_admin" rows="2" class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-5 py-3 text-gray-900 font-bold text-[11px] focus:border-green-500 outline-none transition-all placeholder:text-gray-400" placeholder="Ketik catatan tambahan yang akan dicetak di surat (opsional)...">{{ old('catatan_admin', $pengajuan->approval->catatan_admin ?? '') }}</textarea>
+                                </div>
+                                <div class="space-y-2 md:col-span-2">
+                                    <label class="text-[9px] font-black text-green-700 uppercase tracking-widest">Tarif PNBP Setoran (IDR)</label>
                                     <div class="relative">
-                                        <div class="absolute left-5 top-1/2 -translate-y-1/2 text-green-700 font-black text-[11px]">RP</div>
-                                        <input type="number" name="tarif_pnbp" required class="w-full bg-green-900/30 border border-green-800 rounded-2xl px-12 py-3 text-green-100 font-black text-lg focus:border-green-500 outline-none transition-all" value="{{ old('tarif_pnbp', $pengajuan->approval->tarif_pnbp ?? '') }}">
+                                        <div class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-500 font-black text-[11px]">RP</div>
+                                        <input type="number" name="tarif_pnbp" required class="w-full bg-gray-50 border border-gray-200 rounded-2xl px-12 py-3 text-gray-900 font-black text-lg focus:border-green-500 outline-none transition-all" value="{{ old('tarif_pnbp', $pengajuan->approval->tarif_pnbp ?? '') }}">
                                     </div>
-                                    <p class="text-[8px] text-green-500 font-bold uppercase tracking-widest text-center">Nominal yang akan dicantumkan di PDF</p>
+                                    <p class="text-[8px] text-gray-500 font-bold uppercase tracking-widest mt-1 text-center">Nominal yang akan dicantumkan di PDF</p>
                                 </div>
                             </div>
 
                             <div class="pt-4">
                                 <button type="submit"
-                                    class="w-full bg-white text-green-950 px-8 py-5 rounded-2xl text-[12px] font-black uppercase tracking-[0.4em] shadow-2xl shadow-white/5 hover:bg-green-100 hover:-translate-y-1 active:scale-95 transition-all flex items-center justify-center gap-3 group">
+                                    class="w-full bg-green-600 text-white px-8 py-5 rounded-2xl text-[12px] font-black uppercase tracking-[0.4em] shadow-xl hover:bg-green-700 hover:-translate-y-1 active:scale-95 transition-all flex items-center justify-center gap-3 group">
                                     <svg class="h-4 w-4 transition-transform group-hover:rotate-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
                                     Generate SIMAKSI
                                 </button>
