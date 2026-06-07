@@ -20,6 +20,11 @@ class SimaksiApprovalController extends Controller
             return back()->with('error', 'SIMAKSI hanya bisa dicetak jika status sudah Disetujui.');
         }
 
+        // Merge kode_surat dari kode_choice atau kode_surat_manual
+        $request->merge([
+            'kode_surat' => $request->kode_choice === 'opsional' ? $request->kode_surat_manual : $request->kode_choice,
+        ]);
+
         // Validasi input manual
         $request->validate([
             'kode_surat' => 'required|string',

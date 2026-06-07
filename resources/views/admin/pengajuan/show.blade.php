@@ -340,23 +340,6 @@
                 </div>
             @endif
 
-            @if($pengajuan->approval && $pengajuan->approval->file_pdf)
-                <div class="bg-white rounded-2xl shadow-xl shadow-green-900/5 border border-green-50 overflow-hidden mt-8">
-                    <div class="px-6 py-4 bg-green-50/30 border-b border-green-50 flex justify-between items-center">
-                        <h3 class="text-base font-black text-gray-900 tracking-tight">Preview SIMAKSI PDF</h3>
-                        <div class="flex gap-3">
-                            <a href="{{ route('admin.pengajuan.preview-pdf', $pengajuan->id) }}" class="text-xs font-bold text-green-700 bg-green-100 hover:bg-green-200 px-3 py-1.5 rounded-lg transition-all">Mode Cetak</a>
-                            <a href="{{ asset('storage/' . $pengajuan->approval->file_pdf) }}" target="_blank" class="text-xs font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg transition-all">Buka Tab Baru</a>
-                        </div>
-                    </div>
-                    <div class="p-0 h-[600px] w-full bg-gray-50 relative">
-                        <iframe src="{{ asset('storage/' . str_replace(' ', '%20', $pengajuan->approval->file_pdf)) }}#view=FitH" class="w-full h-full border-none">
-                            <p class="text-center mt-10 text-sm text-gray-500">Browser Anda tidak mendukung preview PDF. <a href="{{ asset('storage/' . $pengajuan->approval->file_pdf) }}" target="_blank" class="text-blue-500 underline">Unduh PDF</a>.</p>
-                        </iframe>
-                    </div>
-                </div>
-            @endif
-
         </div>
 
         <!-- RIGHT COLUMN: Tools & Logs -->
